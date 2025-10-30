@@ -1,0 +1,53 @@
+Add the following dependencies
+  flutter_stripe: ^12.0.2
+  http: ^0.13.5
+
+
+---------------------------------------------------------------------------------------------------
+
+
+replace the code in android->app->src->main->res->values->styles.xml with this
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme applied to the Android Window while the process is starting when the OS's Dark Mode setting is off -->
+    <style name="LaunchTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Show a splash screen on the activity. Automatically removed when
+             the Flutter engine draws its first frame -->
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+
+    <!-- Theme applied to the Android Window as soon as the process has started -->
+    <style name="NormalTheme" parent="Theme.MaterialComponents">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>
+
+
+----------------------------------------------------------------------------------------------------------------
+
+and   replace the code in android->app->src->main->res->values-night->styles.xml with this
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme applied to the Android Window while the process is starting when the OS's Dark Mode setting is on -->
+    <style name="LaunchTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+
+    <style name="NormalTheme" parent="Theme.MaterialComponents">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>
+
+------------------------------------------------------------------------------------------------
+and add this in android.manifest file in <application/> tag
+android:theme="@style/NormalTheme"
+
+---------------------------------------------------------------------------------------------
+
+and add this in android->build.gradle.kts inside plugins
+    id("kotlin-parcelize")
+----------------------------------------------------------------------------------
+
+
